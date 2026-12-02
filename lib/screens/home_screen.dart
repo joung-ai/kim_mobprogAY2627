@@ -1,5 +1,6 @@
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:kim_mobprog/constants.dart';
+import 'package:kim_mobprog/data/profile.dart';
 import 'package:kim_mobprog/screens/newsfeed_screen.dart';
 import 'package:kim_mobprog/screens/notification_screen.dart';
 import 'package:kim_mobprog/screens/profile_screen.dart';
@@ -18,7 +19,8 @@ class _HomeScreenState extends State<HomeScreen> {
   final PageController _pageController = PageController();
 
   // Enhancement 2: one AppBar title for each page, in the same order as the pages.
-  final List<String> _titles = const [appName, 'Notifications', 'Profile'];
+  // Lab 3 Enhancement 1: the Profile page shows my name.
+  final List<String> _titles = const [appName, 'Notifications', profileName];
 
   @override
   void dispose() {

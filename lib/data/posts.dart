@@ -51,6 +51,7 @@ final List<Post> posts = [
   ),
   Post(
     userName: 'Juan Dela Cruz',
+    profileImagePath: 'https://i.pravatar.cc/150?img=12',
     postContent: 'Sino gising pa? #PuyatMode',
     date: _ago(minutes: 30),
     numOfLikes: 25,
@@ -67,6 +68,7 @@ final List<Post> posts = [
   ),
   Post(
     userName: 'Pedro Penduko',
+    profileImagePath: '',
     postContent: 'Grabe ang traffic sa EDSA ngayon',
     date: _ago(days: 3),
     numOfLikes: 88,
@@ -75,6 +77,8 @@ final List<Post> posts = [
   ),
   Post(
     userName: 'Tita Baby',
+    profileImagePath: 'https://i.pravatar.cc/150?img=47',
+    imagePath: 'https://picsum.photos/seed/plant/600/400',
     postContent: 'Bagong halaman ko #PlantTita',
     date: _ago(days: 4),
     numOfLikes: 140,
@@ -92,6 +96,7 @@ final List<Post> posts = [
   ),
   Post(
     userName: 'Ate Joy',
+    profileImagePath: 'https://invalid.example/missing.jpg',
     postContent: 'First day ng OJT ko today!',
     date: _ago(days: 14),
     numOfLikes: 230,

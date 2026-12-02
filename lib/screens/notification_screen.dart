@@ -1,6 +1,6 @@
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:kim_mobprog/data/notifications.dart';
-import 'package:kim_mobprog/widgets/notification.dart';
+import 'package:kim_mobprog/widgets/custom_info.dart';
 import 'package:material_ui/material_ui.dart';
 
 class NotificationScreen extends StatefulWidget {
@@ -16,18 +16,18 @@ class _NotificationScreenState extends State<NotificationScreen> {
     return Container(
       color: Colors.white,
       width: ScreenUtil().screenWidth,
-      // Builds one NotificationWidget for each item in the list (scrollable).
+      // Builds one CustomInfo for each item in the list (scrollable).
       child: ListView.separated(
         itemCount: notifications.length,
         separatorBuilder: (context, index) => const Divider(height: 1),
         itemBuilder: (context, index) {
           final notification = notifications[index];
-          return NotificationWidget(
+          return CustomInfo(
             name: notification.name,
             post: notification.post,
             description: notification.description,
             date: notification.date,
-            profileImagePath: notification.profileImagePath,
+            avatarImage: notification.profileImagePath,
             isRead: notification.isRead,
           );
         },

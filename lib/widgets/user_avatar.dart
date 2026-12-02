@@ -1,10 +1,11 @@
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:kim_mobprog/widgets/app_image.dart';
 import 'package:kim_mobprog/constants.dart';
 import 'package:kim_mobprog/widgets/custom_text.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Enhancement 2: avatar for the user profile image.
-/// Shows the profile picture when one is given, otherwise the user's initial.
+/// Shows the profile picture (asset or network).
+/// Falls back to the user's initial when the picture is empty or cannot load.
 class UserAvatar extends StatelessWidget {
   const UserAvatar({
     super.key,
@@ -20,23 +21,32 @@ class UserAvatar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final size = ScreenUtil().setSp(radius);
+    final trimmed = name.trim();
 
-    if (imagePath != null) {
-      return CircleAvatar(
-        radius: size,
-        backgroundColor: fbLightPrimary,
-        backgroundImage: AssetImage(imagePath!),
-      );
-    }
-
-    return CircleAvatar(
+    final initial = CircleAvatar(
       radius: size,
       backgroundColor: fbSecondary,
       child: CustomText(
-        text: name.isNotEmpty ? name[0].toUpperCase() : '?',
+        text: trimmed.isNotEmpty ? trimmed[0].toUpperCase() : '?',
         fontSize: size,
         color: Colors.white,
         fontWeight: FontWeight.bold,
+      ),
+    );
+
+    if (AppImage.isEmptyPath(imagePath)) return initial;
+
+    return ClipOval(
+      child: Container(
+        width: size * 2,
+        height: size * 2,
+        color: fbLightPrimary,
+        child: AppImage(
+          path: imagePath,
+          width: size * 2,
+          height: size * 2,
+          fallback: initial,
+        ),
       ),
     );
   }

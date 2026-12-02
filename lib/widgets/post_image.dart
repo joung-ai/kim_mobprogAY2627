@@ -1,8 +1,8 @@
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:kim_mobprog/widgets/app_image.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Enhancement 1: reusable widget for the image area of a post.
-/// Uses the Image class (Image.asset) to load a picture from assets/images.
+/// Image area of a post. Works with asset and network images.
 class PostImage extends StatelessWidget {
   const PostImage({super.key, required this.imagePath});
 
@@ -10,19 +10,20 @@ class PostImage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final height = ScreenUtil().setHeight(250);
+
     return Padding(
       padding: EdgeInsets.symmetric(vertical: ScreenUtil().setHeight(5)),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(ScreenUtil().setSp(5)),
-        child: Image.asset(
-          imagePath,
+        child: AppImage(
+          path: imagePath,
           width: double.infinity,
-          height: ScreenUtil().setHeight(250),
-          fit: BoxFit.cover,
-          // Shows a placeholder instead of crashing if the file is missing.
-          errorBuilder: (context, error, stackTrace) => Container(
+          height: height,
+          // Placeholder instead of crashing if the picture is missing.
+          fallback: Container(
             width: double.infinity,
-            height: ScreenUtil().setHeight(250),
+            height: height,
             color: Colors.grey[300],
             child: Icon(
               Icons.broken_image,

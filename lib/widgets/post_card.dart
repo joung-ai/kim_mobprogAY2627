@@ -1,16 +1,16 @@
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:kim_mobprog/constants.dart';
-import 'package:kim_mobprog/utils/date_formatter.dart';
+import 'package:kim_mobprog/widgets/app_image.dart';
 import 'package:kim_mobprog/widgets/custom_text.dart';
 import 'package:kim_mobprog/widgets/post_action_button.dart';
 import 'package:kim_mobprog/widgets/post_image.dart';
 import 'package:kim_mobprog/widgets/user_avatar.dart';
 import 'package:material_ui/material_ui.dart';
 
-class NewsfeedCard extends StatefulWidget {
+class PostCard extends StatefulWidget {
   final String userName;
   final String postContent;
-  final DateTime date;
+  final String date;
   final int? numOfLikes;
   final int? numOfComments;
   final int? numOfShares;
@@ -19,8 +19,8 @@ class NewsfeedCard extends StatefulWidget {
   // Shows a placeholder box when there is no real picture yet.
   final bool hasPlaceholder;
   // Profile picture: leave null to show the user's initial.
-  final String? profileImagePath;
-  const NewsfeedCard({
+  final String? avatarImage;
+  const PostCard({
     super.key,
     required this.userName,
     required this.postContent,
@@ -30,14 +30,14 @@ class NewsfeedCard extends StatefulWidget {
     this.numOfShares,
     this.imagePath,
     this.hasPlaceholder = false,
-    this.profileImagePath,
+    this.avatarImage,
   });
 
   @override
-  State<NewsfeedCard> createState() => _NewsfeedCardState();
+  State<PostCard> createState() => _PostCardState();
 }
 
-class _NewsfeedCardState extends State<NewsfeedCard> {
+class _PostCardState extends State<PostCard> {
   bool _isLiked = false;
   late int _likeCount = widget.numOfLikes ?? 0;
 
@@ -70,7 +70,7 @@ class _NewsfeedCardState extends State<NewsfeedCard> {
                 // Enhancement 2: avatar for the user profile image
                 UserAvatar(
                   name: widget.userName,
-                  imagePath: widget.profileImagePath,
+                  imagePath: widget.avatarImage,
                 ),
                 SizedBox(width: screenUtilWidth),
                 Column(
@@ -87,7 +87,7 @@ class _NewsfeedCardState extends State<NewsfeedCard> {
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
                         CustomText(
-                          text: formatDate(widget.date),
+                          text: widget.date,
                           fontSize: ScreenUtil().setSp(12),
                           color: Colors.grey,
                         ),
@@ -114,7 +114,7 @@ class _NewsfeedCardState extends State<NewsfeedCard> {
             ),
             SizedBox(height: ScreenUtil().setHeight(5)),
             // Enhancement 1: a post can have a picture, a placeholder, or none
-            if (widget.imagePath != null)
+            if (!AppImage.isEmptyPath(widget.imagePath))
               PostImage(imagePath: widget.imagePath!)
             else if (widget.hasPlaceholder)
               Padding(

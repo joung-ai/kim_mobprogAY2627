@@ -5,14 +5,14 @@ import 'package:kim_mobprog/widgets/custom_text.dart';
 import 'package:kim_mobprog/widgets/user_avatar.dart';
 import 'package:material_ui/material_ui.dart';
 
-class NotificationWidget extends StatelessWidget {
-  const NotificationWidget({
+class CustomInfo extends StatelessWidget {
+  const CustomInfo({
     super.key,
     required this.name,
     required this.post,
     required this.description,
     this.date,
-    this.profileImagePath,
+    this.avatarImage,
     this.isRead = true,
   });
 
@@ -20,7 +20,7 @@ class NotificationWidget extends StatelessWidget {
   final String post;
   final String description;
   final DateTime? date;
-  final String? profileImagePath;
+  final String? avatarImage;
   final bool isRead;
 
   @override
@@ -31,7 +31,7 @@ class NotificationWidget extends StatelessWidget {
       padding: EdgeInsets.all(ScreenUtil().setSp(15)),
       child: Row(
         children: [
-          UserAvatar(name: name, imagePath: profileImagePath, radius: 20),
+          UserAvatar(name: name, imagePath: avatarImage, radius: 20),
           SizedBox(width: ScreenUtil().setSp(10)),
           Expanded(
             child: Column(

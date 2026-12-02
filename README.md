@@ -42,3 +42,28 @@ The 20 notifications are made with List.generate. It mixes the names from the po
 - Long notification text pushed the icon off the screen. I fixed it by putting the text inside Expanded.
 
 ----------------------------------------------------
+
+## Lab Activity 3: discussion
+
+**How did I integrate the widgets to another screen?**
+
+I reused the widgets I already made for the newsfeed and notifications in the Profile screen. The Posts tab uses PostCard (the old newsfeed_card), so my wall posts look the same as the posts in the newsfeed. The profile picture uses UserAvatar, and the Follow and Message buttons use CustomButton.
+
+I put all my profile details (name, followers, following, posts, about and photos) in one file, profile.dart. The Profile screen and the AppBar title both read from this file, so I only change my name in one place.
+
+**How did I do the enhancements?**
+
+1. Name and images: the AppBar title and the profile show my name. I made an AppImage widget that checks if the path starts with http. If yes it uses Image.network, if not it uses Image.asset. If the path is empty or the picture cannot load, it shows a fallback. UserAvatar shows the first letter of the name as the fallback, so the newsfeed and notification screens work with asset, network and empty pictures.
+2. Followers and following: the numbers come from profile.dart and are shown in short form like 1.3K.
+3. Wall posts: the Posts tab makes one PostCard for each of my posts.
+4. About tab: a list of details about me with an icon for each one.
+5. Photos tab: I used GridView.builder with 3 photos per row.
+
+**Challenges and how I fixed them**
+
+- The old code that was used in CircleAvatar with backgroundImage, which has no fallback when the picture fails. I changed it to an Image inside ClipOval with errorBuilder, so a broken link shows the first letter instead.
+- An empty string is not null, so the old imagePath != null check still tried to load it. I made one check (isEmptyPath) that treats null and empty text the same.
+- The TabBarView needed a fixed height inside the scrolling page, so there was a big empty space under the tabs. I used a TabController and show only the selected tab's content, so the page is only as tall as it needs to be.
+- The GridView inside a scrolling page gave an error about unbounded height. I fixed it with shrinkWrap and NeverScrollableScrollPhysics so the page does the scrolling.
+
+----------------------------------------------------
