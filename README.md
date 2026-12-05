@@ -67,3 +67,24 @@ I put all my profile details (name, followers, following, posts, about and photo
 - The GridView inside a scrolling page gave an error about unbounded height. I fixed it with shrinkWrap and NeverScrollableScrollPhysics so the page does the scrolling.
 
 ----------------------------------------------------
+
+## Lab Activity 4: discussion
+
+**How did I make the detail screen and reuse my code?**
+
+I made a DetailScreen that shows one post: the big picture, the name, the date, the post text and the Like, Comment and Share buttons. The notification (CustomInfo) and the post (PostCard) both open the same DetailScreen with Navigator.push and send it the data of the post. So I only wrote the detail page once and two widgets use it.
+
+I also reused my AppImage and UserAvatar widgets inside the DetailScreen and CustomInfo, so asset pictures, network pictures and missing pictures work the same everywhere.
+
+**How did I do the enhancements?**
+
+1. Clickable PostCard: I wrapped the PostCard in an InkWell. Tapping the post opens the DetailScreen, the same as tapping a notification.
+2. Notification icon as image: the notification now shows the picture of the user. If there is no picture or it cannot load, it shows the person icon.
+3. Number of likes: I changed the DetailScreen to a StatefulWidget. The number of likes is saved in the state, and clicking Like adds 1 and colors the button. Clicking it again takes the like back.
+
+**Challenges and how I fixed them**
+
+- The source code used Image.network and NetworkImage, so my own pictures in the assets folder did not show. I used my AppImage widget, which picks Image.asset or Image.network by itself.
+- A StatelessWidget cannot change its number of likes. I changed the DetailScreen to a StatefulWidget and used setState.
+- Long notification text pushed the more icon off the screen. I put the text inside Expanded.
+- The Like button inside the PostCard still had to work after the card became clickable. Buttons inside the InkWell handle their own taps, so only taps on the rest of the card open the DetailScreen.

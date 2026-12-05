@@ -30,6 +30,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
             date: formatDate(notification.date),
             numOfLikes: notification.numOfLikes,
             imageUrl: notification.imageUrl,
+            avatarImage: notification.profileImagePath,
           );
         },
       ),

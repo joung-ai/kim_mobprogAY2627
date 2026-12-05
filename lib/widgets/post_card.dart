@@ -1,5 +1,6 @@
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:kim_mobprog/constants.dart';
+import 'package:kim_mobprog/screens/detail_screen.dart';
 import 'package:kim_mobprog/widgets/app_image.dart';
 import 'package:kim_mobprog/widgets/custom_text.dart';
 import 'package:kim_mobprog/widgets/post_action_button.dart';
@@ -48,6 +49,24 @@ class _PostCardState extends State<PostCard> {
     });
   }
 
+  // Enhancement 1: open the DetailScreen when the post is tapped,
+  // the same way as a notification.
+  void _openDetail() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => DetailScreen(
+          userName: widget.userName,
+          postContent: widget.postContent,
+          date: widget.date,
+          numOfLikes: _likeCount,
+          imageUrl: widget.imagePath ?? '',
+          profileImageUrl: widget.avatarImage ?? '',
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final screenUtilSp = ScreenUtil().setSp(10);
@@ -59,7 +78,10 @@ class _PostCardState extends State<PostCard> {
     return Card(
       color: Colors.white,
       margin: EdgeInsets.all(screenUtilSp),
-      child: Padding(
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: _openDetail,
+        child: Padding(
         padding: EdgeInsets.all(screenUtilSp),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -231,6 +253,7 @@ class _PostCardState extends State<PostCard> {
             ),
           ],
         ),
+      ),
       ),
     );
   }

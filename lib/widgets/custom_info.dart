@@ -1,6 +1,7 @@
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:kim_mobprog/constants.dart';
 import 'package:kim_mobprog/screens/detail_screen.dart';
+import 'package:kim_mobprog/widgets/app_image.dart';
 import 'package:kim_mobprog/widgets/custom_text.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -30,6 +31,24 @@ class CustomInfo extends StatelessWidget {
   final bool atProfiles;
   final String imageUrl;
 
+  // Enhancement 2: the notification icon is the picture of the user.
+  // It shows the person icon when there is no picture or it cannot load.
+  Widget _avatar() {
+    final radius = ScreenUtil().setSp(25);
+    final personIcon = CircleAvatar(radius: radius, child: icon);
+
+    if (AppImage.isEmptyPath(avatarImage)) return personIcon;
+
+    return ClipOval(
+      child: AppImage(
+        path: avatarImage,
+        width: radius * 2,
+        height: radius * 2,
+        fallback: personIcon,
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -54,15 +73,11 @@ class CustomInfo extends StatelessWidget {
         },
         child: Row(
           children: [
-            CircleAvatar(
-              radius: ScreenUtil().setSp(25),
-              backgroundImage: avatarImage != null
-                  ? NetworkImage(avatarImage!)
-                  : null,
-              child: avatarImage == null ? Icon(Icons.person) : null,
-            ),
+            _avatar(),
             SizedBox(width: ScreenUtil().setSp(10)),
-            Column(
+            // Expanded keeps long text from pushing the icon off the screen.
+            Expanded(
+              child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 CustomText(
@@ -84,7 +99,7 @@ class CustomInfo extends StatelessWidget {
                 ),
               ],
             ),
-            const Spacer(),
+            ),
             const Icon(Icons.more_horiz),
           ],
         ),
