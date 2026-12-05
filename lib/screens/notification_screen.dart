@@ -1,5 +1,6 @@
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:kim_mobprog/data/notifications.dart';
+import 'package:kim_mobprog/utils/date_formatter.dart';
 import 'package:kim_mobprog/widgets/custom_info.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -26,9 +27,9 @@ class _NotificationScreenState extends State<NotificationScreen> {
             name: notification.name,
             post: notification.post,
             description: notification.description,
-            date: notification.date,
-            avatarImage: notification.profileImagePath,
-            isRead: notification.isRead,
+            date: formatDate(notification.date),
+            numOfLikes: notification.numOfLikes,
+            imageUrl: notification.imageUrl,
           );
         },
       ),

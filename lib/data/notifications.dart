@@ -8,6 +8,8 @@ class NotificationItem {
   final String description;
   final DateTime date;
   final bool isRead;
+  final int numOfLikes;
+  final String imageUrl;
 
   const NotificationItem({
     required this.name,
@@ -16,6 +18,8 @@ class NotificationItem {
     required this.date,
     this.profileImagePath,
     this.isRead = false,
+    this.numOfLikes = 0,
+    this.imageUrl = '',
   });
 }
 
@@ -39,5 +43,7 @@ final List<NotificationItem> notifications = List.generate(20, (index) {
     date: DateTime.now().subtract(Duration(minutes: 15 + index * 95)),
     // The first 5 are new (unread).
     isRead: index >= 5,
+    numOfLikes: post.numOfLikes,
+    imageUrl: post.imagePath ?? '',
   );
 });
